@@ -1,0 +1,53 @@
+/* 1. ALL IMPORTS MUST GO FIRST AT THE TOP */
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
+
+/* 2. THEME CONFIGURATIONS FOLLOW NEXT */
+@theme {
+    --font-sans: 'Inter', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+
+    /* Global Color Overrides */
+    --color-blue-900: #0d464a;
+    --color-blue-950: #06282a;
+    --color-blue-200: #dfba81;
+    --color-blue-300: #e7cca2;
+    --color-blue-400: #dfba81;
+    --color-blue-600: #116268;
+
+    --animate-fade-in-down: fade-in-down 0.8s ease-out forwards;
+
+    @keyframes fade-in-down {
+        0% {
+            opacity: 0;
+            transform: translateY(-15px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+/* 3. STANDARD CSS CLASSES AND CUSTOM KEYFRAMES GO AT THE BOTTOM */
+@keyframes custom-progress {
+    0% {
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+
+    50% {
+        transform: scaleX(0.5);
+        transform-origin: left;
+    }
+
+    100% {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+}
+
+.style-loader {
+    animation: custom-progress 1.5s infinite ease-in-out;
+}   
